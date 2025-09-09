@@ -1,0 +1,57 @@
+@baseUrl = http://localhost:3001
+@jwtToken = {{authLogin.response.body.JWTtoken}}
+
+# USER ###################
+
+### create user
+# @name createUser
+POST {{baseUrl}}/user
+Content-Type: application/json
+
+{
+  "name": "Deleted User",
+  "email": "exemplo@gmail.com",
+  "password": "123456"
+}
+
+### authenticated login
+# @name authLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "exemplo1@gmail.com",
+  "password": "654321"
+}
+
+### find user
+# @name findOneUser
+GET {{baseUrl}}/user/me
+Authorization: Bearer {{jwtToken}}
+
+### updated user
+# @name updatedUser
+PATCH {{baseUrl}}/user/me
+Authorization: Bearer {{jwtToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated User",
+  "email": "exemplo1@gmail.com"
+}
+
+### updated password user
+# @name updatedPasswordUser
+PATCH {{baseUrl}}/user/me/password
+Authorization: Bearer {{jwtToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "123456",
+  "newPassword": "654321"
+}
+
+### deleted user
+# @name deletedUser
+DELETE {{baseUrl}}/user/me
+Authorization: Bearer {{jwtToken}}
